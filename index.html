@@ -7,15 +7,15 @@
   <link href="https://://googleapis.com" rel="stylesheet">
   <style>
     :root {
-      --bg-base: #0c1015;
-      --bg-card: #131922;
-      --bg-card-hover: #18202c;
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-gold: rgba(232, 184, 92, 0.35);
+      --bg-base: #0a0e13;
+      --bg-card: rgba(18, 24, 33, 0.78);
+      --bg-card-hover: rgba(25, 34, 46, 0.95);
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-gold: rgba(232, 184, 92, 0.42);
       --gold: #e8b85c;
-      --gold-glow: rgba(232, 184, 92, 0.18);
-      --cyan: #38bdf8;
-      --text-primary: #f1f5f9;
+      --gold-strong: #f0c36d;
+      --gold-glow: rgba(232, 184, 92, 0.25);
+      --text-primary: #f8fafc;
       --text-secondary: #9aa5b4;
       --text-muted: #64748b;
     }
@@ -28,44 +28,105 @@
       overflow-x: hidden;
       line-height: 1.6;
       background-image:
-        radial-gradient(ellipse 65% 38% at 50% 0%, rgba(232, 184, 92, 0.22), transparent 70%),
-        radial-gradient(circle at 85% 25%, rgba(56, 189, 248, 0.05), transparent 45%);
+        radial-gradient(ellipse 60% 34% at 50% -2%, rgba(232, 184, 92, 0.34), rgba(232, 184, 92, 0.08) 48%, transparent 75%),
+        radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.06), transparent 45%);
     }
-    .container { max-width: 1240px; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
-    .lang-bar { display: flex; justify-content: flex-end; gap: 0.5rem; margin-bottom: 1.5rem; }
-    .lang-btn { background: var(--bg-card); color: var(--gold); border: 1px solid var(--border-gold); padding: 0.35rem 0.9rem; border-radius: 99px; cursor: pointer; font-size: 0.82rem; font-weight: 700; transition: 0.2s; }
-    .lang-btn.active { background: var(--gold); color: #0c1015; }
-    .hero { text-align: center; max-width: 820px; margin: 0 auto 3.2rem; }
-    .avatar { width: 92px; height: 92px; border-radius: 50%; border: 2px solid var(--gold); margin: 0 auto 1.2rem; display: block; object-fit: cover; box-shadow: 0 0 24px var(--gold-glow); }
-    .badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 1.15rem; border-radius: 999px; background: rgba(232, 184, 92, 0.12); border: 1px solid var(--border-gold); color: var(--gold); font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; font-weight: 600; margin-bottom: 1.3rem; }
-    h1 { font-size: clamp(2.1rem, 4.5vw, 3.1rem); font-weight: 800; margin-bottom: 0.9rem; color: #ffffff; }
-    .bio { font-size: 1.05rem; color: var(--text-secondary); max-width: 700px; margin: 0 auto 2rem; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+    .lang-bar { display: flex; justify-content: flex-end; gap: 0.45rem; margin-bottom: 1.2rem; }
+    .lang-btn { background: rgba(18, 24, 33, 0.7); color: var(--text-secondary); border: 1px solid var(--border-subtle); padding: 0.3rem 0.85rem; border-radius: 99px; cursor: pointer; font-size: 0.8rem; font-weight: 700; transition: 0.2s; }
+    .lang-btn:hover { border-color: var(--border-gold); color: var(--gold); }
+    .lang-btn.active { background: var(--gold); color: #0a0e13; border-color: var(--gold); }
+
+    /* Hero */
+    .hero { text-align: center; max-width: 840px; margin: 0 auto 3rem; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.42rem 1.25rem; border-radius: 999px;
+      background: rgba(232, 184, 92, 0.14); border: 1px solid var(--border-gold);
+      color: var(--gold-strong); font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem; font-weight: 600; margin-bottom: 1.2rem;
+      box-shadow: 0 0 30px rgba(232, 184, 92, 0.18);
+    }
+    h1 { font-size: clamp(2.2rem, 4.6vw, 3.25rem); font-weight: 800; margin-bottom: 0.85rem; color: #ffffff; letter-spacing: -0.3px; }
+    .bio { font-size: 1.08rem; color: #cbd5e1; max-width: 720px; margin: 0 auto 1.9rem; line-height: 1.75; }
+
+    /* Social Pills */
     .socials { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.85rem; }
-    .btn-social { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.65rem 1.3rem; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 0.92rem; font-family: 'JetBrains Mono', 'Cairo', sans-serif; transition: all 0.25s ease; border: 1px solid var(--border-subtle); background: #161d27; color: var(--text-primary); }
-    .btn-social:hover { transform: translateY(-2px); border-color: rgba(255, 255, 255, 0.22); background: #1d2633; }
-    .btn-social.primary { background: var(--gold); color: #0c1015; border-color: transparent; font-weight: 700; box-shadow: 0 4px 18px var(--gold-glow); }
-    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.1rem; margin-bottom: 3.8rem; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 18px; padding: 1.5rem; }
-    .stat-card { text-align: center; padding: 0.5rem; }
-    .stat-value { font-family: 'JetBrains Mono', sans-serif; font-size: 2rem; font-weight: 700; color: var(--gold); line-height: 1.25; margin-bottom: 0.3rem; }
-    .stat-label { color: var(--text-secondary); font-size: 0.92rem; font-weight: 600; }
-    .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.6rem; }
-    .section-title { font-size: 1.5rem; font-weight: 700; color: #ffffff; }
-    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.15rem; }
-    .project-card { display: flex; flex-direction: column; justify-content: space-between; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 1.35rem; transition: all 0.25s ease; }
-    .project-card:hover { transform: translateY(-4px); border-color: var(--border-gold); background: var(--bg-card-hover); }
-    .project-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.85rem; direction: ltr; }
-    .lang-pill { font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; font-weight: 700; padding: 0.22rem 0.65rem; border-radius: 6px; background: #1d4ed8; color: #e0f2fe; }
-    .lang-pill[data-lang="TypeScript"] { background: #0284c7; color: #ffffff; }
-    .lang-pill[data-lang="HTML"] { background: #d97706; color: #ffffff; }
-    .lang-pill[data-lang="JavaScript"] { background: #ca8a04; color: #0c1015; }
-    .lang-pill[data-lang="Python"] { background: #2563eb; color: #ffffff; }
-    .stars { font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: var(--text-secondary); }
+    .btn-social {
+      display: inline-flex; align-items: center; gap: 0.65rem;
+      padding: 0.65rem 1.3rem; border-radius: 12px; text-decoration: none;
+      font-weight: 600; font-size: 0.92rem; font-family: 'JetBrains Mono', 'Cairo', sans-serif;
+      transition: all 0.22s ease; border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(22, 29, 39, 0.85); color: #f1f5f9; backdrop-filter: blur(12px);
+    }
+    .btn-social:hover { transform: translateY(-2px); border-color: rgba(255, 255, 255, 0.28); background: rgba(30, 39, 52, 0.95); }
+    .btn-social.primary { background: var(--gold); color: #0b0f14; border-color: var(--gold); font-weight: 700; box-shadow: 0 4px 22px var(--gold-glow); }
+    .btn-social.primary:hover { background: var(--gold-strong); }
+    .btn-social svg { width: 18px; height: 18px; fill: currentColor; flex-shrink: 0; }
+
+    /* Unified Stats Bar */
+    .stats-bar {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      background: linear-gradient(180deg, rgba(22, 28, 38, 0.88), rgba(15, 20, 28, 0.92));
+      border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 18px;
+      margin-bottom: 3.5rem; overflow: hidden;
+      box-shadow: 0 18px 40px -15px rgba(0, 0, 0, 0.65);
+    }
+    .stat-item {
+      position: relative; padding: 1.65rem 1.2rem; text-align: center;
+      border-left: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .stat-item:last-child { border-left: none; }
+    .stat-corner {
+      position: absolute; top: 0.85rem; left: 0.95rem;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08); color: #94a3b8;
+      display: flex; align-items: center; justify-content: center; font-size: 0.72rem;
+    }
+    .stat-corner svg { width: 13px; height: 13px; fill: currentColor; }
+    .stat-value {
+      font-family: 'JetBrains Mono', sans-serif; font-size: 2.05rem; font-weight: 700;
+      color: var(--gold-strong); display: inline-flex; align-items: center; justify-content: center;
+      gap: 0.45rem; line-height: 1.2; margin-bottom: 0.35rem;
+    }
+    .stat-value svg { width: 22px; height: 22px; fill: var(--gold-strong); }
+    .stat-label { color: #cbd5e1; font-size: 0.92rem; font-weight: 600; }
+
+    /* Projects */
+    .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.4rem; }
+    .section-title { font-size: 1.48rem; font-weight: 800; color: #ffffff; display: flex; align-items: center; gap: 0.5rem; }
+    .projects-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+    @media (max-width: 1150px) { .projects-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 768px) {
+      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+    .project-card {
+      display: flex; flex-direction: column; justify-content: space-between;
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: 14px; padding: 1.25rem; transition: all 0.25s ease;
+    }
+    .project-card:hover { transform: translateY(-4px); border-color: var(--border-gold); background: var(--bg-card-hover); box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.7); }
+    .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; direction: ltr; margin-bottom: 0.55rem; }
+    .project-title { font-family: 'JetBrains Mono', monospace; font-size: 1.02rem; font-weight: 700; color: #ffffff; text-align: left; word-break: break-word; line-height: 1.35; }
+    .stars { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--text-secondary); white-space: nowrap; flex-shrink: 0; }
     .stars span { color: var(--gold); }
-    .project-title { font-family: 'JetBrains Mono', monospace; font-size: 1.08rem; font-weight: 700; color: #ffffff; margin-bottom: 0.55rem; direction: ltr; text-align: left; word-break: break-word; }
-    .project-desc { color: var(--text-secondary); font-size: 0.88rem; margin-bottom: 1.4rem; flex-grow: 1; }
-    .btn-code { display: flex; align-items: center; justify-content: center; gap: 0.45rem; width: 100%; padding: 0.6rem 1rem; border-radius: 10px; text-decoration: none; font-size: 0.88rem; font-weight: 700; color: var(--gold); background: #1a222d; border: 1px solid rgba(232, 184, 92, 0.22); transition: all 0.2s ease; }
-    .project-card:hover .btn-code { background: var(--gold); color: #0c1015; border-color: transparent; }
-    footer { text-align: center; margin-top: 4.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-subtle); color: var(--text-muted); font-size: 0.85rem; font-family: 'JetBrains Mono', 'Cairo', sans-serif; }
+    .lang-row { direction: ltr; text-align: left; margin-bottom: 0.85rem; }
+    .lang-pill { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 5px; background: #2563eb; color: #ffffff; display: inline-block; }
+    .lang-pill[data-lang="TypeScript"] { background: #0284c7; }
+    .lang-pill[data-lang="HTML"] { background: #d97706; }
+    .lang-pill[data-lang="JavaScript"] { background: #ca8a04; color: #0a0e13; }
+    .lang-pill[data-lang="Python"] { background: #2563eb; }
+    .project-desc { color: var(--text-secondary); font-size: 0.85rem; line-height: 1.65; margin-bottom: 1.35rem; flex-grow: 1; }
+    .btn-code {
+      display: flex; align-items: center; justify-content: center; gap: 0.4rem; width: 100%;
+      padding: 0.58rem 0.9rem; border-radius: 9px; text-decoration: none;
+      font-size: 0.86rem; font-weight: 700; color: var(--gold-strong);
+      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(232, 184, 92, 0.24);
+      transition: all 0.2s ease;
+    }
+    .project-card:hover .btn-code { background: var(--gold); color: #0a0e13; border-color: var(--gold); }
+    footer { text-align: center; margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--border-subtle); color: var(--text-muted); font-size: 0.82rem; font-family: 'JetBrains Mono', 'Cairo', sans-serif; }
 </style>
 </head>
 <body>
@@ -77,22 +138,38 @@
     </div>
 
     <header class="hero">
-      <img src="https://avatars.githubusercontent.com/u/220816326?v=4" alt="Amanj Kozer" class="avatar">
       <div class="badge">JARKOS 888 • Autonomous AI &amp; Motion Architect</div>
       <h1 data-i18n="name">آمانج كوزر (Amanj Kozer)</h1>
       <p class="bio" data-i18n="bio">مطور أنظمة الذكاء الاصطناعي المستقلة، خطوط إنتاج الفيديو الآلي (OpenMontage)، وبروتوكولات ربط العقول الرقمية (MCP) — أربيل، كوردستان العراق.</p>
       <div class="socials">
-        <a href="https://github.com/amanj940" target="_blank" rel="noopener" class="btn-social primary">GitHub (@amanj940)</a>
-        <a href="https://://instagram.com" target="_blank" rel="noopener" class="btn-social">Instagram (@amanj_kozer)</a>
-        <a href="https://://youtube.com" target="_blank" rel="noopener" class="btn-social">YouTube (@brain-idea9)</a>
+        <a href="https://github.com/amanj940" target="_blank" rel="noopener" class="btn-social primary"><svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.03 11.03 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> GitHub (@amanj940)</a>
+        <a href="https://://instagram.com" target="_blank" rel="noopener" class="btn-social"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85 0 3.2-.01 3.58-.07 4.85-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07-3.2 0-3.58-.01-4.85-.07-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.65-.07-4.85 0-3.2.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.2 12 2.2zm0-2.2C8.74 0 8.33.01 7.05.07 2.7.27.27 2.7.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98 1.28.06 1.69.07 4.95.07s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm6.41-11.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44z"/></svg> Instagram (@amanj_kozer)</a>
+        <a href="https://://youtube.com" target="_blank" rel="noopener" class="btn-social"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.56A3.02 3.02 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.56 9.38.56 9.38.56s7.5 0 9.38-.56a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8zM9.6 15.6V8.4l6.27 3.6-6.27 3.6z"/></svg> YouTube (@brain-idea9)</a>
+        <a href="https://facebook.com" target="_blank" rel="noopener" class="btn-social"><svg viewBox="0 0 24 24"><path d="M22.68 0H1.32C.59 0 0 .59 0 1.32v21.36C0 23.41.59 24 1.32 24h11.5v-9.29H9.69v-3.62h3.13V8.41c0-3.1 1.89-4.79 4.66-4.79 1.32 0 2.46.1 2.79.14v3.24h-1.92c-1.5 0-1.79.71-1.79 1.76v2.31h3.58l-.47 3.62h-3.11V24h6.1c.73 0 1.32-.59 1.32-1.32V1.32C24 .59 23.41 0 22.68 0z"/></svg> Facebook</a>
       </div>
     </header>
 
-    <section class="stats-grid">
-      <div class="stat-card"><div class="stat-value">4,088</div><div class="stat-label" data-i18n="ig">متابع على Instagram</div></div>
-      <div class="stat-card"><div class="stat-value">10</div><div class="stat-label" data-i18n="gh">مستودع نشط على GitHub</div></div>
-      <div class="stat-card"><div class="stat-value">56</div><div class="stat-label" data-i18n="fb">متابع على Facebook</div></div>
-      <div class="stat-card"><div class="stat-value">+144</div><div class="stat-label" data-i18n="mcp">مهارة ذكاء اصطناعي (MCP)</div></div>
+    <section class="stats-bar">
+      <div class="stat-item">
+        <span class="stat-corner">✓</span>
+        <div class="stat-value">4,088 <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85 0 3.2-.01 3.58-.07 4.85-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07-3.2 0-3.58-.01-4.85-.07-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.65-.07-4.85 0-3.2.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.2 12 2.2zm0-2.2C8.74 0 8.33.01 7.05.07 2.7.27.27 2.7.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98 1.28.06 1.69.07 4.95.07s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm6.41-11.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44z"/></svg></div>
+        <div class="stat-label" data-i18n="ig">متابع على Instagram</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-corner"><svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.03 11.03 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></span>
+        <div class="stat-value">10</div>
+        <div class="stat-label" data-i18n="gh">مستودع نشط على GitHub</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-corner"><svg viewBox="0 0 24 24"><path d="M22.68 0H1.32C.59 0 0 .59 0 1.32v21.36C0 23.41.59 24 1.32 24h11.5v-9.29H9.69v-3.62h3.13V8.41c0-3.1 1.89-4.79 4.66-4.79 1.32 0 2.46.1 2.79.14v3.24h-1.92c-1.5 0-1.79.71-1.79 1.76v2.31h3.58l-.47 3.62h-3.11V24h6.1c.73 0 1.32-.59 1.32-1.32V1.32C24 .59 23.41 0 22.68 0z"/></svg></span>
+        <div class="stat-value">56</div>
+        <div class="stat-label" data-i18n="fb">متابع على Facebook</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-corner">⚡</span>
+        <div class="stat-value">+144</div>
+        <div class="stat-label" data-i18n="mcp">مهارة ذكاء اصطناعي (MCP)</div>
+      </div>
     </section>
 
     <section>
@@ -102,69 +179,79 @@
       <div class="projects-grid">
         <article class="project-card">
           <div>
-            <div class="project-top">
-              <span class="lang-pill" data-lang="TypeScript">TypeScript</span>
-              <span class="stars"><span>★</span> 0</span>
+            <div class="card-head">
+              <h3 class="project-title">amanj940.github.io</h3>
+              <span class="stars">0 <span>★</span></span>
             </div>
-            <h3 class="project-title">musabot</h3>
-            <p class="project-desc">نظام ذكاء اصطناعي وأتمتة متكامل ضمن منظومة JARKOS 888.</p>
+            <div class="lang-row">
+              <span class="lang-pill" data-lang="HTML">HTML</span>
+            </div>
+            <p class="project-desc">البوابة الرسمية وعرض مشاريع وأنظمة الذكاء الاصطناعي لـ JARKOS 888.</p>
+          </div>
+          <a href="https://github.com/amanj940/amanj940.github.io" target="_blank" rel="noopener" class="btn-code" data-i18n="view_code">استعراض الكود ↗</a>
+        </article>
+        <article class="project-card">
+          <div>
+            <div class="card-head">
+              <h3 class="project-title">musabot</h3>
+              <span class="stars">0 <span>★</span></span>
+            </div>
+            <div class="lang-row">
+              <span class="lang-pill" data-lang="TypeScript">TypeScript</span>
+            </div>
+            <p class="project-desc">مساعد ذكي متطور لأتمتة المهام وبناء خطوط العمل ضمن منظومة JARKOS 888.</p>
           </div>
           <a href="https://github.com/amanj940/musabot" target="_blank" rel="noopener" class="btn-code" data-i18n="view_code">استعراض الكود ↗</a>
         </article>
         <article class="project-card">
           <div>
-            <div class="project-top">
-              <span class="lang-pill" data-lang="Python">Python</span>
-              <span class="stars"><span>★</span> 0</span>
+            <div class="card-head">
+              <h3 class="project-title">jarvis</h3>
+              <span class="stars">0 <span>★</span></span>
             </div>
-            <h3 class="project-title">jarvis</h3>
-            <p class="project-desc">نظام ذكاء اصطناعي وأتمتة متكامل ضمن منظومة JARKOS 888.</p>
+            <div class="lang-row">
+              <span class="lang-pill" data-lang="Python">Python</span>
+            </div>
+            <p class="project-desc">نظام ذكاء اصطناعي وأتمتة متكامل ضمن منظومة JARKOS 888 للتحكم الذكي.</p>
           </div>
           <a href="https://github.com/amanj940/jarvis" target="_blank" rel="noopener" class="btn-code" data-i18n="view_code">استعراض الكود ↗</a>
         </article>
         <article class="project-card">
           <div>
-            <div class="project-top">
-              <span class="lang-pill" data-lang="Python">Python</span>
-              <span class="stars"><span>★</span> 0</span>
+            <div class="card-head">
+              <h3 class="project-title">Smart-AI-Key-Rotator-with-Pro-Web-Dashboard</h3>
+              <span class="stars">0 <span>★</span></span>
             </div>
-            <h3 class="project-title">Smart-AI-Key-Rotator-with-Pro-Web-Dashboard</h3>
-            <p class="project-desc">نظام ذكاء اصطناعي وأتمتة متكامل ضمن منظومة JARKOS 888.</p>
+            <div class="lang-row">
+              <span class="lang-pill" data-lang="Python">Python</span>
+            </div>
+            <p class="project-desc">نظام تدوير مفاتيح الذكاء الاصطناعي الذكي مع لوحة تحكم ويب احترافية.</p>
           </div>
           <a href="https://github.com/amanj940/Smart-AI-Key-Rotator-with-Pro-Web-Dashboard" target="_blank" rel="noopener" class="btn-code" data-i18n="view_code">استعراض الكود ↗</a>
         </article>
         <article class="project-card">
           <div>
-            <div class="project-top">
-              <span class="lang-pill" data-lang="JavaScript">JavaScript</span>
-              <span class="stars"><span>★</span> 0</span>
+            <div class="card-head">
+              <h3 class="project-title">key-proxy</h3>
+              <span class="stars">0 <span>★</span></span>
             </div>
-            <h3 class="project-title">key-proxy</h3>
-            <p class="project-desc">AI Gateway for managing multiple LLM provider keys with OpenAI-compatible interface</p>
+            <div class="lang-row">
+              <span class="lang-pill" data-lang="JavaScript">JavaScript</span>
+            </div>
+            <p class="project-desc">بوابة ذكاء اصطناعي (AI Gateway) لإدارة وتوجيه مفاتيح النماذج بكفاءة.</p>
           </div>
           <a href="https://github.com/amanj940/key-proxy" target="_blank" rel="noopener" class="btn-code" data-i18n="view_code">استعراض الكود ↗</a>
-        </article>
-        <article class="project-card">
-          <div>
-            <div class="project-top">
-              <span class="lang-pill" data-lang="Python">Python</span>
-              <span class="stars"><span>★</span> 0</span>
-            </div>
-            <h3 class="project-title">alfaview-hunt</h3>
-            <p class="project-desc">24/7 deep bug-hunting automation for alfaview gmbh (bugs.olivermaicher.eu)</p>
-          </div>
-          <a href="https://github.com/amanj940/alfaview-hunt" target="_blank" rel="noopener" class="btn-code" data-i18n="view_code">استعراض الكود ↗</a>
         </article></div>
     </section>
 
-    <footer>Auto-synced by JARKOS Portfolio Engine • 2026-11-30 06:10</footer>
+    <footer>Auto-synced by JARKOS Portfolio Engine • 2026-11-30 06:12</footer>
   </div>
 
   <script>
     const i18n = {
       ar: { dir: "rtl", name: "آمانج كوزر (Amanj Kozer)", bio: "مطور أنظمة الذكاء الاصطناعي المستقلة، خطوط إنتاج الفيديو الآلي (OpenMontage)، وبروتوكولات ربط العقول الرقمية (MCP) — أربيل، كوردستان العراق.", ig: "متابع على Instagram", gh: "مستودع نشط على GitHub", fb: "متابع على Facebook", mcp: "مهارة ذكاء اصطناعي (MCP)", projects: "🚀 أبرز المشاريع والأنظمة البرمجية", view_code: "استعراض الكود ↗" },
       ku: { dir: "rtl", name: "ئامانج کۆزەر (Amanj Kozer)", bio: "گەشەپێدەری سیستەمە سەربەخۆکانی زیرەکی دەستکرد، هێڵەکانی بەرهەمهێنانی ڤیدیۆی ئۆتۆماتیکی (OpenMontage)، و پرۆتۆکۆلەکانی (MCP) — هەولێر، کوردستانی عێراق.", ig: "شوێنکەوتوو لە Instagram", gh: "کۆگای چالاک لە GitHub", fb: "شوێنکەوتوو لە Facebook", mcp: "کارامەیی زیرەکی دەستکرد (MCP)", projects: "🚀 دیارترین پرۆژە و سیستەمەکان", view_code: "بینینی کۆد ↗" },
-      en: { dir: "ltr", name: "Amanj Kozer", bio: "Autonomous AI Systems Architect, Automated Video Pipelines (OpenMontage), and Model Context Protocol (MCP) — Erbil, Kurdistan Region.", ig: "Instagram Followers", gh: "Active GitHub Repos", fb: "Facebook Followers", mcp: "AI Agent Skills (MCP)", projects: "🚀 Featured Projects & Systems", view_code: "View Source ↗" }
+      en: { dir: "ltr", name: "Amanj Kozer", bio: "Autonomous AI Systems Architect, Automated Video Pipelines (OpenMontage), and Model Context Protocol (MCP) — Erbil, Kurdistan Region.", ig: "Instagram Followers", gh: "Active GitHub Repos", fb: "Facebook Followers", mcp: "AI Agent Skills (MCP)", projects: "🚀 Featured Projects & Systems", view_code: "Code View ↗" }
     };
     function setLang(lang, btn) {
       document.documentElement.lang = lang;
