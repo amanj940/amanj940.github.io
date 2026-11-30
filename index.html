@@ -107,7 +107,7 @@
         <a href="#contact" data-i18n="nav_contact">تواصل معنا</a>
       </div>
       <div class="nav-tools">
-        <select class="pill-select" onchange="JarkosMotion.setMode(this.value)" title="Visual Engine">
+        <select onchange="if(window.JarkosMotion) JarkosMotion.setMode(this.value)" class="pill-select" onchange="JarkosMotion.setMode(this.value)" title="Visual Engine">
           <option value="waves">🌊 Waves</option>
           <option value="hud">⚡ Cyber HUD</option>
           <option value="glass">✨ Liquid Glass</option>
