@@ -108,16 +108,16 @@
         <a href="#contact" data-i18n="nav_contact">تواصل معنا</a>
       </div>
       <div class="nav-tools">
-        <select onchange="if(window.JarkosMotion) JarkosMotion.setMode(this.value)" class="pill-select" onchange="JarkosMotion.setMode(this.value)" title="Visual Engine">
-          <option value="waves">🌊 Waves</option>
-          <option value="hud">⚡ Cyber HUD</option>
-          <option value="glass">✨ Liquid Glass</option>
-          <option value="core3d">🧊 3D Core</option>
-          <option value="neural">🧠 Neural AI</option>
-          <option value="nebula">🌌 Nebula</option>
-          <option value="holo">🔮 Hologram</option>
-          <option value="auto">🎬 Auto Mode</option>
-        </select>
+        <select id="jk-theme-select" onchange="if(window.JarkosMotion){JarkosMotion.setMode(this.value);}else{document.documentElement.setAttribute('data-jk-theme',this.value);}" style="background:rgba(18,24,33,0.9);color:#f8fafc;border:1px solid rgba(232,184,92,0.4);padding:6px 12px;border-radius:99px;cursor:pointer;font-weight:600;">
+  <option value="waves">🌊 Waves</option>
+  <option value="hud">⚡ Cyber HUD</option>
+  <option value="glass">✨ Liquid Glass</option>
+  <option value="core3d">🧊 3D Core</option>
+  <option value="neural">🧠 Neural AI</option>
+  <option value="nebula">🌌 Nebula</option>
+  <option value="holo">🔮 Hologram</option>
+  <option value="auto">🎬 Auto</option>
+</select>
         <button class="lang-btn active" onclick="setLang('ar', this)">العربية</button>
         <button class="lang-btn" onclick="setLang('ku', this)">کوردی</button>
         <button class="lang-btn" onclick="setLang('en', this)">EN</button>
@@ -361,5 +361,13 @@
       });
     }
   </script>
+
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('jk_mode') || 'waves';
+  const sel = document.getElementById('jk-theme-select');
+  if (sel) sel.value = saved;
+});
+</script>
 </body>
 </html>
