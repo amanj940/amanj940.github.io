@@ -1,324 +1,194 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-jk-theme="waves">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>آمانج كوزر (Amanj Kozer) | JARKOS 888</title>
+  <title>JARKOS 888 | منصة حلول الذكاء الاصطناعي والأتمتة المستقلة</title>
   <link href="https://://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="https://jsdelivr.net">
   <style>
     :root {
-      --bg-base: #0a0e13;
-      --bg-card: rgba(18, 24, 33, 0.78);
-      --bg-card-hover: rgba(25, 34, 46, 0.95);
-      --border-subtle: rgba(255, 255, 255, 0.09);
-      --border-gold: rgba(232, 184, 92, 0.42);
-      --gold: #e8b85c;
-      --gold-strong: #f0c36d;
-      --gold-glow: rgba(232, 184, 92, 0.25);
-      --text-primary: #f8fafc;
-      --text-secondary: #9aa5b4;
-      --text-muted: #64748b;
+      --bg-base: #070a0f; --text-primary: #f8fafc; --text-secondary: #94a3b8;
+      --gold: #e8b85c; --gold-strong: #f5ca73; --border: rgba(255, 255, 255, 0.08);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
     body {
-      font-family: 'Cairo', sans-serif;
-      background-color: var(--bg-base);
-      color: var(--text-primary);
-      min-height: 100vh;
-      overflow-x: hidden;
-      line-height: 1.6;
-      background-image:
-        radial-gradient(ellipse 60% 34% at 50% -2%, rgba(232, 184, 92, 0.34), rgba(232, 184, 92, 0.08) 48%, transparent 75%),
-        radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.06), transparent 45%);
+      font-family: 'Cairo', sans-serif; background-color: var(--jk-bg-base, var(--bg-base));
+      color: var(--text-primary); line-height: 1.65; overflow-x: hidden;
     }
-    .container { max-width: 1360px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
-    .lang-bar { display: flex; justify-content: flex-end; gap: 0.45rem; margin-bottom: 1.2rem; }
-    .lang-btn { background: rgba(18, 24, 33, 0.7); color: var(--text-secondary); border: 1px solid var(--border-subtle); padding: 0.3rem 0.85rem; border-radius: 99px; cursor: pointer; font-size: 0.8rem; font-weight: 700; transition: 0.2s; }
-    .lang-btn:hover { border-color: var(--border-gold); color: var(--gold); }
-    .lang-btn.active { background: var(--gold); color: #0a0e13; border-color: var(--gold); }
-
-    /* Hero */
-    .hero { text-align: center; max-width: 960px; margin: 0 auto 3rem; }
-    .badge {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      padding: 0.42rem 1.25rem; border-radius: 999px;
-      background: rgba(232, 184, 92, 0.14); border: 1px solid var(--border-gold);
-      color: var(--gold-strong); font-family: 'JetBrains Mono', monospace;
-      font-size: 0.84rem; font-weight: 600; margin-bottom: 1.2rem;
-      box-shadow: 0 0 30px rgba(232, 184, 92, 0.18);
+    .navbar {
+      position: sticky; top: 0; z-index: 100; background: rgba(7, 10, 15, 0.85);
+      backdrop-filter: blur(18px); border-bottom: 1px solid var(--border); padding: 0.85rem 2rem;
     }
-    h1 { font-size: clamp(2.2rem, 4.6vw, 3.25rem); font-weight: 800; margin-bottom: 0.85rem; color: #ffffff; letter-spacing: -0.3px; }
-    .bio { font-size: 1.08rem; color: #cbd5e1; max-width: 720px; margin: 0 auto 1.9rem; line-height: 1.75; }
-
-    /* Social Pills */
-    .socials { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.85rem; }
-    .btn-social {
-      display: inline-flex; align-items: center; gap: 0.65rem;
-      padding: 0.6rem 1.15rem; border-radius: 12px; text-decoration: none;
-      font-weight: 600; font-size: 0.92rem; font-family: 'JetBrains Mono', 'Cairo', sans-serif;
-      transition: all 0.22s ease; border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(22, 29, 39, 0.85); color: #f1f5f9; backdrop-filter: blur(12px);
+    .nav-inner {
+      max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 1rem;
     }
-    .btn-social:hover { transform: translateY(-2px); border-color: rgba(255, 255, 255, 0.28); background: rgba(30, 39, 52, 0.95); }
-    .btn-social.primary { background: var(--gold); color: #0b0f14; border-color: var(--gold); font-weight: 700; box-shadow: 0 4px 22px var(--gold-glow); }
-    .btn-social.primary:hover { background: var(--gold-strong); }
-    .btn-social svg { width: 18px; height: 18px; fill: currentColor; flex-shrink: 0; }
-
-    /* Unified Stats Bar */
-    .stats-bar {
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      background: linear-gradient(180deg, rgba(22, 28, 38, 0.88), rgba(15, 20, 28, 0.92));
-      border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 18px;
-      margin-bottom: 3.5rem; overflow: hidden;
-      box-shadow: 0 18px 40px -15px rgba(0, 0, 0, 0.65);
+    .brand {
+      font-family: 'JetBrains Mono', sans-serif; font-weight: 800; font-size: 1.25rem;
+      color: #fff; text-decoration: none;
     }
-    .stat-item {
-      position: relative; padding: 1.65rem 1.2rem; text-align: center;
-      border-left: 1px solid rgba(255, 255, 255, 0.07);
+    .brand span { color: var(--jk-accent, var(--gold)); }
+    .nav-links { display: flex; gap: 1.5rem; align-items: center; }
+    .nav-links a { color: var(--text-secondary); text-decoration: none; font-weight: 600; font-size: 0.92rem; transition: 0.2s; }
+    .nav-links a:hover { color: var(--jk-accent-strong, var(--gold-strong)); }
+    .nav-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+    .pill-select, .lang-btn {
+      background: rgba(255,255,255,0.05); color: var(--text-primary); border: 1px solid var(--border);
+      padding: 0.35rem 0.75rem; border-radius: 8px; font-family: 'Cairo', sans-serif; font-size: 0.8rem; font-weight: 700; cursor: pointer;
     }
-    .stat-item:last-child { border-left: none; }
-    .stat-corner {
-      position: absolute; top: 0.85rem; left: 0.95rem;
-      width: 22px; height: 22px; border-radius: 50%;
-      background: rgba(255, 255, 255, 0.08); color: #94a3b8;
-      display: flex; align-items: center; justify-content: center; font-size: 0.72rem;
+    .lang-btn.active { background: var(--jk-accent, var(--gold)); color: #06090e; border-color: transparent; }
+    .container { max-width: 1320px; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
+    .hero { text-align: center; max-width: 920px; margin: 3.5rem auto 4rem; }
+    .hero-tag {
+      display: inline-flex; align-items: center; padding: 0.4rem 1.2rem; border-radius: 99px;
+      background: rgba(232, 184, 92, 0.12); border: 1px solid var(--jk-accent, var(--gold));
+      color: var(--jk-accent-strong, var(--gold-strong)); font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; font-weight: 700; margin-bottom: 1.4rem;
     }
-    .stat-corner svg { width: 13px; height: 13px; fill: currentColor; }
-    .stat-value {
-      font-family: 'JetBrains Mono', sans-serif; font-size: 2.05rem; font-weight: 700;
-      color: var(--gold-strong); display: inline-flex; align-items: center; justify-content: center;
-      gap: 0.45rem; line-height: 1.2; margin-bottom: 0.35rem;
+    .hero h1 { font-size: clamp(2.2rem, 4.8vw, 3.6rem); font-weight: 900; line-height: 1.25; margin-bottom: 1.1rem; }
+    .hero h1 span { color: var(--jk-accent-strong, var(--gold-strong)); }
+    .hero p { font-size: 1.12rem; color: var(--text-secondary); max-width: 760px; margin: 0 auto 2.2rem; }
+    .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+    .btn-main { padding: 0.85rem 2rem; border-radius: 12px; text-decoration: none; font-weight: 800; font-size: 1rem; transition: 0.25s; }
+    .btn-outline {
+      padding: 0.85rem 1.8rem; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 1rem;
+      border: 1px solid var(--border); color: #fff; background: rgba(255,255,255,0.04); transition: 0.25s;
     }
-    .stat-value svg { width: 22px; height: 22px; fill: var(--gold-strong); }
-    .stat-label { color: #cbd5e1; font-size: 0.92rem; font-weight: 600; }
-
-    /* Projects */
-    .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.4rem; }
-    .section-title { font-size: 1.48rem; font-weight: 800; color: #ffffff; display: flex; align-items: center; gap: 0.5rem; }
-    .projects-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
-    @media (max-width: 1150px) { .projects-grid { grid-template-columns: repeat(3, 1fr); } }
-    @media (max-width: 768px) {
-      .stats-bar { grid-template-columns: repeat(2, 1fr); }
-      .projects-grid { grid-template-columns: 1fr; }
-    }
-    .project-card {
-      display: flex; flex-direction: column; justify-content: space-between;
-      background: var(--bg-card); border: 1px solid var(--border-subtle);
-      border-radius: 14px; padding: 1.25rem; transition: all 0.25s ease;
-    }
-    .project-card:hover { transform: translateY(-4px); border-color: var(--border-gold); background: var(--bg-card-hover); box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.7); }
-    .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; direction: ltr; margin-bottom: 0.55rem; }
-    .project-title { font-family: 'JetBrains Mono', monospace; font-size: 1.02rem; font-weight: 700; color: #ffffff; text-align: left; word-break: break-word; line-height: 1.35; }
-    .stars { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--text-secondary); white-space: nowrap; flex-shrink: 0; }
-    .stars span { color: var(--gold); }
-    .lang-row { direction: ltr; text-align: left; margin-bottom: 0.85rem; }
-    .lang-pill { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 5px; background: #2563eb; color: #ffffff; display: inline-block; }
-    .lang-pill[data-lang="TypeScript"] { background: #0284c7; }
-    .lang-pill[data-lang="HTML"] { background: #d97706; }
-    .lang-pill[data-lang="JavaScript"] { background: #ca8a04; color: #0a0e13; }
-    .lang-pill[data-lang="Python"] { background: #2563eb; }
-    .project-desc { color: var(--text-secondary); font-size: 0.85rem; line-height: 1.65; margin-bottom: 1.35rem; flex-grow: 1; }
+    .btn-outline:hover { border-color: var(--jk-accent, var(--gold)); color: var(--jk-accent-strong, var(--gold-strong)); }
+    .metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 5rem; }
+    .metric-box { padding: 1.6rem; text-align: center; }
+    .metric-num { font-family: 'JetBrains Mono', monospace; font-size: 2.2rem; font-weight: 800; color: var(--jk-accent-strong, var(--gold-strong)); }
+    .metric-lbl { color: var(--text-secondary); font-size: 0.9rem; font-weight: 600; margin-top: 0.3rem; }
+    .sec-head { text-align: center; max-width: 700px; margin: 0 auto 3rem; }
+    .sec-head h2 { font-size: 2rem; font-weight: 800; margin-bottom: 0.6rem; }
+    .sec-head p { color: var(--text-secondary); font-size: 1rem; }
+    .services-grid, .projects-grid, .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; margin-bottom: 5.5rem; }
+    .srv-card, .project-card, .price-card { padding: 1.8rem; display: flex; flex-direction: column; justify-content: space-between; }
+    .price-card.featured { border: 2px solid var(--jk-accent, var(--gold)); }
+    .srv-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .srv-card h3 { font-size: 1.25rem; font-weight: 800; margin-bottom: 0.7rem; color: #fff; }
+    .srv-card p, .project-desc, .tier-desc { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.4rem; }
+    .srv-list { list-style: none; font-size: 0.86rem; color: #cbd5e1; }
+    .srv-list li { margin-bottom: 0.45rem; }
+    .srv-list li::before { content: "✓ "; color: var(--jk-accent, var(--gold)); font-weight: bold; }
+    .card-head { display: flex; justify-content: space-between; align-items: center; direction: ltr; margin-bottom: 0.6rem; }
+    .project-title { font-family: 'JetBrains Mono', monospace; font-size: 1.05rem; font-weight: 700; color: #fff; }
+    .lang-row { direction: ltr; margin-bottom: 0.9rem; }
+    .lang-pill { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; padding: 0.22rem 0.65rem; border-radius: 6px; background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
     .btn-code {
-      display: flex; align-items: center; justify-content: center; gap: 0.4rem; width: 100%;
-      padding: 0.58rem 0.9rem; border-radius: 9px; text-decoration: none;
-      font-size: 0.86rem; font-weight: 700; color: var(--gold-strong);
-      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(232, 184, 92, 0.24);
-      transition: all 0.2s ease;
+      display: block; text-align: center; padding: 0.65rem; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 0.88rem;
+      border: 1px solid var(--jk-accent, var(--gold)); color: var(--jk-accent-strong, var(--gold-strong)); transition: 0.2s;
     }
-    .project-card:hover .btn-code { background: var(--gold); color: #0a0e13; border-color: var(--gold); }
-
-    #bg-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-    .container { position: relative; z-index: 1; }
-    .top-controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem; }
-    .theme-bar, .lang-bar { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0; }
-    .theme-btn {
-      background: rgba(18, 24, 33, 0.75); color: #cbd5e1; border: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 0.32rem 0.85rem; border-radius: 99px; cursor: pointer; font-size: 0.78rem;
-      font-family: 'JetBrains Mono', 'Cairo', sans-serif; font-weight: 600; transition: all 0.25s ease;
-      backdrop-filter: blur(10px);
+    .btn-code:hover { background: var(--jk-accent, var(--gold)); color: #06090e; }
+    .tier-name { font-size: 1.15rem; font-weight: 800; color: var(--jk-accent-strong, var(--gold-strong)); margin-bottom: 0.5rem; }
+    .tier-price { font-family: 'JetBrains Mono', monospace; font-size: 1.9rem; font-weight: 800; margin-bottom: 1rem; }
+    .cta-banner { padding: 3rem 2rem; text-align: center; margin-bottom: 3rem; }
+    .cta-banner h2 { font-size: 2rem; font-weight: 800; margin-bottom: 0.8rem; }
+    .cta-banner p { color: var(--text-secondary); max-width: 620px; margin: 0 auto 2rem; }
+    .social-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.9rem; }
+    footer { text-align: center; padding-top: 2rem; border-top: 1px solid var(--border); color: var(--text-secondary); font-size: 0.85rem; }
+    @media (max-width: 960px) {
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+      .services-grid, .projects-grid, .pricing-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
     }
-    .theme-btn:hover { border-color: var(--gold); color: var(--gold-strong); }
-    .theme-btn.active { background: rgba(232, 184, 92, 0.18); color: var(--gold-strong); border-color: var(--gold); box-shadow: 0 0 16px rgba(232, 184, 92, 0.25); }
-
-    /* Theme 1: Waves (Default) */
-    body[data-theme="waves"] .project-card, body[data-theme="waves"] .stats-bar { background: rgba(15, 21, 30, 0.72); backdrop-filter: blur(14px); }
-
-    /* Theme 2: Cyber HUD */
-    body[data-theme="hud"] { --gold: #f59e0b; --gold-strong: #fbbf24; }
-    body[data-theme="hud"] .project-card, body[data-theme="hud"] .stats-bar {
-      background: rgba(10, 15, 22, 0.84); border: 1px solid rgba(251, 191, 36, 0.32);
-      border-radius: 6px; box-shadow: inset 0 0 20px rgba(251, 191, 36, 0.05);
-    }
-    body[data-theme="hud"] .btn-code { border-radius: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
-
-    /* Theme 3: Liquid Glass */
-    body[data-theme="glass"] {
-      background-image:
-        radial-gradient(circle at 20% 15%, rgba(232, 184, 92, 0.28), transparent 45%),
-        radial-gradient(circle at 80% 75%, rgba(56, 189, 248, 0.18), transparent 50%),
-        radial-gradient(circle at 50% 45%, rgba(245, 158, 11, 0.14), transparent 55%);
-    }
-    body[data-theme="glass"] .project-card, body[data-theme="glass"] .stats-bar {
-      background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(22px) saturate(140%); border-radius: 22px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
-    }
-
-    /* Theme 4: 3D Core Grid */
-    body[data-theme="core3d"] { --gold: #eab308; --gold-strong: #fde047; }
-    body[data-theme="core3d"] .project-card, body[data-theme="core3d"] .stats-bar {
-      background: rgba(16, 20, 26, 0.82); border: 1px solid rgba(253, 224, 71, 0.22);
-      backdrop-filter: blur(12px);
-    }
-
-
-    /* --- ترقية التفاعلات والانتقالات السلسة بين الثيمات --- */
-    body { transition: background-color 0.6s ease, color 0.4s ease; }
-    .project-card, .stats-bar, .btn-code, .badge, .btn-social {
-      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .project-card {
-      position: relative; overflow: hidden;
-      transform-style: preserve-3d; will-change: transform;
-    }
-    .project-card::before {
-      content: ""; position: absolute; inset: 0; border-radius: inherit;
-      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(232, 184, 92, 0.22), transparent 45%);
-      opacity: 0; transition: opacity 0.3s ease; pointer-events: none; z-index: 1;
-    }
-    .project-card:hover::before { opacity: 1; }
-
-    /* 5. ثيم الشبكة العصبية (Neural AI) */
-    body[data-theme="neural"] {
-      --gold: #38bdf8;
-      --gold-strong: #7dd3fc;
-      --gold-glow: rgba(56, 189, 248, 0.32);
-    }
-    body[data-theme="neural"] .project-card,
-    body[data-theme="neural"] .stats-bar {
-      background: rgba(10, 18, 32, 0.78);
-      border-color: rgba(56, 189, 248, 0.22);
-      backdrop-filter: blur(14px);
-    }
-    body[data-theme="neural"] .project-card::before {
-      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.26), transparent 45%);
-    }
-
-    /* 6. ثيم السديم الكوني (Cosmic Nebula) */
-    body[data-theme="nebula"] {
-      --gold: #e879f9;
-      --gold-strong: #f5d0fe;
-      --gold-glow: rgba(232, 121, 249, 0.34);
-    }
-    body[data-theme="nebula"] .project-card,
-    body[data-theme="nebula"] .stats-bar {
-      background: rgba(24, 12, 38, 0.72);
-      border-color: rgba(232, 121, 249, 0.24);
-      border-radius: 18px;
-      backdrop-filter: blur(18px);
-    }
-    body[data-theme="nebula"] .project-card::before {
-      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(232, 121, 249, 0.28), transparent 45%);
-    }
-
-    /* 7. ثيم الهولوجرام (Matrix Hologram) */
-    body[data-theme="holo"] {
-      --gold: #10b981;
-      --gold-strong: #6ee7b7;
-      --gold-glow: rgba(16, 185, 129, 0.35);
-    }
-    body[data-theme="holo"] .project-card,
-    body[data-theme="holo"] .stats-bar {
-      background: rgba(5, 22, 18, 0.84);
-      border-color: rgba(16, 185, 129, 0.35);
-      border-radius: 6px;
-      box-shadow: inset 0 0 25px rgba(16, 185, 129, 0.08);
-    }
-    body[data-theme="holo"] .project-card::after {
-      content: ""; position: absolute; inset: 0;
-      background: repeating-linear-gradient(0deg, rgba(16, 185, 129, 0.04) 0px, rgba(16, 185, 129, 0.04) 1px, transparent 1px, transparent 3px);
-      pointer-events: none;
-    }
-    body[data-theme="holo"] .project-card::before {
-      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(16, 185, 129, 0.28), transparent 45%);
-    }
-
-    /* زر العرض التلقائي Auto-Cycle */
-    .theme-btn.auto-active {
-      background: rgba(239, 68, 68, 0.22);
-      border-color: #f87171;
-      color: #fca5a5;
-      animation: pulseAuto 2s infinite;
-    }
-    @keyframes pulseAuto {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(248, 113, 113, 0.4); }
-      50% { box-shadow: 0 0 14px 2px rgba(248, 113, 113, 0.2); }
-    }
-
-    footer { text-align: center; margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--border-subtle); color: var(--text-muted); font-size: 0.82rem; font-family: 'JetBrains Mono', 'Cairo', sans-serif; }
-</style>
-  <link rel="stylesheet" href="https://jsdelivr.net">
-  <script src="https://jsdelivr.net" defer></script>
+  </style>
 </head>
-<body data-theme="waves">
-  <div class="container">
-    <canvas id="bg-canvas"></canvas>
-    <div class="top-controls">
-      <div class="theme-bar" title="JARKOS Motion UI Themes">
-        <button class="theme-btn active" onclick="JarkosMotion.setMode('waves'); setActiveBtn(this)">🌊 Waves</button>
-        <button class="theme-btn" onclick="JarkosMotion.setMode('hud'); setActiveBtn(this)">⚡ Cyber HUD</button>
-        <button class="theme-btn" onclick="JarkosMotion.setMode('glass'); setActiveBtn(this)">✨ Liquid Glass</button>
-        <button class="theme-btn" onclick="JarkosMotion.setMode('core3d'); setActiveBtn(this)">🧊 3D Core</button>
-        <button class="theme-btn" onclick="JarkosMotion.setMode('neural'); setActiveBtn(this)">🧠 Neural AI</button>
-        <button class="theme-btn" onclick="JarkosMotion.setMode('nebula'); setActiveBtn(this)">🌌 Nebula</button>
-        <button class="theme-btn" onclick="JarkosMotion.setMode('holo'); setActiveBtn(this)">🔮 Hologram</button>
-        <button class="theme-btn" onclick="JarkosMotion.setMode('auto'); setActiveBtn(this)">🎬 Auto</button>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="brand">JARKOS<span>888</span></a>
+      <div class="nav-links">
+        <a href="#services" data-i18n="nav_services">الحلول والخدمات</a>
+        <a href="#systems" data-i18n="nav_systems">الأنظمة والمنتجات</a>
+        <a href="#packages" data-i18n="nav_packages">باقات العمل</a>
+        <a href="#contact" data-i18n="nav_contact">تواصل معنا</a>
       </div>
-      <div class="lang-bar">
+      <div class="nav-tools">
+        <select class="pill-select" onchange="JarkosMotion.setMode(this.value)" title="Visual Engine">
+          <option value="waves">🌊 Waves</option>
+          <option value="hud">⚡ Cyber HUD</option>
+          <option value="glass">✨ Liquid Glass</option>
+          <option value="core3d">🧊 3D Core</option>
+          <option value="neural">🧠 Neural AI</option>
+          <option value="nebula">🌌 Nebula</option>
+          <option value="holo">🔮 Hologram</option>
+          <option value="auto">🎬 Auto Mode</option>
+        </select>
         <button class="lang-btn active" onclick="setLang('ar', this)">العربية</button>
         <button class="lang-btn" onclick="setLang('ku', this)">کوردی</button>
-        <button class="lang-btn" onclick="setLang('en', this)">English</button>
+        <button class="lang-btn" onclick="setLang('en', this)">EN</button>
       </div>
     </div>
+  </nav>
 
+  <div class="container">
     <header class="hero">
-      <div class="badge">JARKOS 888 • Autonomous AI &amp; Motion Architect</div>
-      <h1 data-i18n="name">آمانج كوزر (Amanj Kozer)</h1>
-      <p class="bio" data-i18n="bio">مطور أنظمة الذكاء الاصطناعي المستقلة، خطوط إنتاج الفيديو الآلي (OpenMontage)، وبروتوكولات ربط العقول الرقمية (MCP) — أربيل، كوردستان العراق.</p>
-      <div class="socials">
-        <a href="https://github.com/amanj940" target="_blank" rel="noopener" class="btn-social primary"><svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.03 11.03 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> GitHub (@amanj940)</a>
-        <a href="https://://instagram.com" target="_blank" rel="noopener" class="btn-social"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85 0 3.2-.01 3.58-.07 4.85-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07-3.2 0-3.58-.01-4.85-.07-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.65-.07-4.85 0-3.2.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.2 12 2.2zm0-2.2C8.74 0 8.33.01 7.05.07 2.7.27.27 2.7.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98 1.28.06 1.69.07 4.95.07s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm6.41-11.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44z"/></svg> Instagram (@amanj_kozer)</a>
-        <a href="https://://youtube.com" target="_blank" rel="noopener" class="btn-social"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.56A3.02 3.02 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.56 9.38.56 9.38.56s7.5 0 9.38-.56a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8zM9.6 15.6V8.4l6.27 3.6-6.27 3.6z"/></svg> YouTube (@brain-idea9)</a>
-        <a href="https://facebook.com" target="_blank" rel="noopener" class="btn-social"><svg viewBox="0 0 24 24"><path d="M22.68 0H1.32C.59 0 0 .59 0 1.32v21.36C0 23.41.59 24 1.32 24h11.5v-9.29H9.69v-3.62h3.13V8.41c0-3.1 1.89-4.79 4.66-4.79 1.32 0 2.46.1 2.79.14v3.24h-1.92c-1.5 0-1.79.71-1.79 1.76v2.31h3.58l-.47 3.62h-3.11V24h6.1c.73 0 1.32-.59 1.32-1.32V1.32C24 .59 23.41 0 22.68 0z"/></svg> Facebook</a>
+      <div class="hero-tag">JARKOS 888 • ENTERPRISE AI &amp; AUTOMATION ARCHITECT</div>
+      <h1 data-i18n="hero_title">نحول أعمالك إلى <span>منظومة ذكاء اصطناعي</span> تعمل ذاتياً</h1>
+      <p data-i18n="hero_sub">آمانج كوزر — مهندس أنظمة الذكاء الاصطناعي المستقلة، خطوط إنتاج المحتوى والفيديو الآلي (OpenMontage)، وبروتوكولات ربط العقول الرقمية (MCP) للشركات والمشاريع الطموحة.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn-main jk-btn-primary" data-i18n="cta_start">اطلب نظامك الخاص الآن ↗</a>
+        <a href="#systems" class="btn-outline" data-i18n="cta_explore">استكشف الأنظمة الجاهزة</a>
       </div>
     </header>
 
-    <section class="stats-bar">
-      <div class="stat-item">
-        <span class="stat-corner">✓</span>
-        <div class="stat-value">4,088 <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85 0 3.2-.01 3.58-.07 4.85-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07-3.2 0-3.58-.01-4.85-.07-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.65-.07-4.85 0-3.2.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.2 12 2.2zm0-2.2C8.74 0 8.33.01 7.05.07 2.7.27.27 2.7.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98 1.28.06 1.69.07 4.95.07s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm6.41-11.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44z"/></svg></div>
-        <div class="stat-label" data-i18n="ig">متابع على Instagram</div>
+    <section class="metrics-grid">
+      <div class="metric-box jk-card"><div class="metric-num">+144</div><div class="metric-lbl" data-i18n="m_mcp">مهارة ذكاء اصطناعي (MCP)</div></div>
+      <div class="metric-box jk-card"><div class="metric-num">10</div><div class="metric-lbl" data-i18n="m_repos">نظام ومستودع برمجي نشط</div></div>
+      <div class="metric-box jk-card"><div class="metric-num">4,088</div><div class="metric-lbl" data-i18n="m_ig">متابع ومهتم بالتقنية</div></div>
+      <div class="metric-box jk-card"><div class="metric-num">24/7</div><div class="metric-lbl" data-i18n="m_auto">أتمتة وتشغيل مستمر</div></div>
+    </section>
+
+    <section id="services">
+      <div class="sec-head">
+        <h2 data-i18n="srv_title">الحلول والخدمات التقنية</h2>
+        <p data-i18n="srv_sub">نقدم بنية تحتية ذكية مصممة لتقليل التكاليف التشغيلية ومضاعفة سرعة الإنتاج.</p>
       </div>
-      <div class="stat-item">
-        <span class="stat-corner"><svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.03 11.03 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></span>
-        <div class="stat-value">10</div>
-        <div class="stat-label" data-i18n="gh">مستودع نشط على GitHub</div>
-      </div>
-      <div class="stat-item">
-        <span class="stat-corner"><svg viewBox="0 0 24 24"><path d="M22.68 0H1.32C.59 0 0 .59 0 1.32v21.36C0 23.41.59 24 1.32 24h11.5v-9.29H9.69v-3.62h3.13V8.41c0-3.1 1.89-4.79 4.66-4.79 1.32 0 2.46.1 2.79.14v3.24h-1.92c-1.5 0-1.79.71-1.79 1.76v2.31h3.58l-.47 3.62h-3.11V24h6.1c.73 0 1.32-.59 1.32-1.32V1.32C24 .59 23.41 0 22.68 0z"/></svg></span>
-        <div class="stat-value">56</div>
-        <div class="stat-label" data-i18n="fb">متابع على Facebook</div>
-      </div>
-      <div class="stat-item">
-        <span class="stat-corner">⚡</span>
-        <div class="stat-value">+144</div>
-        <div class="stat-label" data-i18n="mcp">مهارة ذكاء اصطناعي (MCP)</div>
+      <div class="services-grid">
+        <div class="srv-card jk-card">
+          <div>
+            <div class="srv-icon">🤖</div>
+            <h3 data-i18n="s1_t">بناء وكلاء الذكاء الاصطناعي (AI Agents)</h3>
+            <p data-i18n="s1_d">تطوير موظفين رقميين مستقلين متصلين بقاعدة بيانات شركتك عبر بروتوكول MCP لإدارة المهام والردود.</p>
+            <ul class="srv-list">
+              <li>ربط النماذج مع قواعد البيانات والـ APIs</li>
+              <li>أتمتة خدمة العملاء والمبيعات</li>
+              <li>لوحات تحكم ومراقبة لحظية</li>
+            </ul>
+          </div>
+        </div>
+        <div class="srv-card jk-card">
+          <div>
+            <div class="srv-icon">🎬</div>
+            <h3 data-i18n="s2_t">خطوط إنتاج الفيديو الآلي (OpenMontage)</h3>
+            <p data-i18n="s2_d">أنظمة متكاملة لتوليد السيناريو، التعليق الصوتي، المونتاج، والنشر التلقائي على منصات التواصل.</p>
+            <ul class="srv-list">
+              <li>إنتاج عشرات الفيديوهات يومياً آلياً</li>
+              <li>دعم كامل للغة العربية والكوردية والإنجليزية</li>
+              <li>تكامل مباشر مع YouTube و Instagram</li>
+            </ul>
+          </div>
+        </div>
+        <div class="srv-card jk-card">
+          <div>
+            <div class="srv-icon">⚡</div>
+            <h3 data-i18n="s3_t">بوابات وتدوير مفاتيح الذكاء الاصطناعي</h3>
+            <p data-i18n="s3_d">حلول مؤسسية لإدارة استهلاك التوكنات وتوزيع الأحمال بين النماذج لضمان استقرار الخدمة بأقل تكلفة.</p>
+            <ul class="srv-list">
+              <li>توزيع ذكي للأحمال (Smart Key Rotation)</li>
+              <li>حماية من انقطاع الخدمة (Zero Downtime)</li>
+              <li>تحليلات دقيقة للتكلفة والأداء</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section>
-      <div class="section-header">
-        <h2 class="section-title" data-i18n="projects">🚀 أبرز المشاريع والأنظمة البرمجية</h2>
+    <section id="systems">
+      <div class="sec-head">
+        <h2 data-i18n="sys_title">الأنظمة والمنتجات البرمجية</h2>
+        <p data-i18n="sys_sub">مشاريع حقيقية ومكتبات مفتوحة المصدر تم تطويرها ضمن منظومة JARKOS 888.</p>
       </div>
       <div class="projects-grid">
         <article class="project-card jk-card">
@@ -388,16 +258,98 @@
         </article></div>
     </section>
 
-    <footer>Auto-synced by JARKOS Portfolio Engine • 2026-11-30 07:36</footer>
-  </div>
+    <section id="packages">
+      <div class="sec-head">
+        <h2 data-i18n="pkg_title">باقات التطوير والشراكة</h2>
+        <p data-i18n="pkg_sub">اختر النموذج الأنسب لاحتياجات مشروعك أو شركتك.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card jk-card">
+          <div><div class="tier-name" data-i18n="p1_n">جلسة استشارة وهندسة نظام</div><div class="tier-price">Consultation</div><p class="tier-desc" data-i18n="p1_d">تحليل سير العمل في شركتك وتصميم خارطة طريق متكاملة لأتمتة العمليات.</p></div>
+          <a href="#contact" class="btn-code" data-i18n="p_btn">احجز موعداً ↗</a>
+        </div>
+        <div class="price-card jk-card featured">
+          <div><div class="tier-name" data-i18n="p2_n">بناء نظام أتمتة متكامل (Custom AI)</div><div class="tier-price">Enterprise</div><p class="tier-desc" data-i18n="p2_d">تصميم وبرمجة وتشغيل نظام وكلاء ذكاء اصطناعي أو خط إنتاج محتوى آلي مخصص.</p></div>
+          <a href="#contact" class="btn-main jk-btn-primary" style="text-align:center;" data-i18n="p_btn">ابدأ مشروعك الآن ↗</a>
+        </div>
+        <div class="price-card jk-card">
+          <div><div class="tier-name" data-i18n="p3_n">دعم وتطوير مستمر (Retainer)</div><div class="tier-price">Partnership</div><p class="tier-desc" data-i18n="p3_d">إشراف تقني مستمر، تحديث النماذج، وتوسيع قدرات الأتمتة شهرياً.</p></div>
+          <a href="#contact" class="btn-code" data-i18n="p_btn">تواصل للشراكة ↗</a>
+        </div>
+      </div>
+    </section>
 
+    <section id="contact" class="cta-banner jk-card">
+      <h2 data-i18n="cta_h">هل أنت مستعد لأتمتة مشروعك القادم؟</h2>
+      <p data-i18n="cta_p">تواصل معي مباشرة عبر المنصات الرسمية لمناقشة فكرتك وتحويلها إلى نظام ذكي يعمل بكفاءة عالية.</p>
+      <div class="social-row">
+        <a href="https://github.com/amanj940" target="_blank" rel="noopener" class="btn-outline">GitHub (@amanj940)</a>
+        <a href="https://://instagram.com" target="_blank" rel="noopener" class="btn-outline">Instagram (@amanj_kozer)</a>
+        <a href="https://://youtube.com" target="_blank" rel="noopener" class="btn-outline">YouTube (@brain-idea9)</a>
+        <a href="https://facebook.com" target="_blank" rel="noopener" class="btn-outline">Facebook</a>
+      </div>
+    </section>
+
+    <footer>JARKOS 888 Commercial &amp; AI Platform • Built by Amanj Kozer (Erbil, Kurdistan) • Auto-synced 2026-11-30 07:39</footer>
+  </div>
+  <script src="https://jsdelivr.net"></script>
   <script>
     const i18n = {
-      ar: { dir: "rtl", name: "آمانج كوزر (Amanj Kozer)", bio: "مطور أنظمة الذكاء الاصطناعي المستقلة، خطوط إنتاج الفيديو الآلي (OpenMontage)، وبروتوكولات ربط العقول الرقمية (MCP) — أربيل، كوردستان العراق.", ig: "متابع على Instagram", gh: "مستودع نشط على GitHub", fb: "متابع على Facebook", mcp: "مهارة ذكاء اصطناعي (MCP)", projects: "🚀 أبرز المشاريع والأنظمة البرمجية", view_code: "استعراض الكود ↗" },
-      ku: { dir: "rtl", name: "ئامانج کۆزەر (Amanj Kozer)", bio: "گەشەپێدەری سیستەمە سەربەخۆکانی زیرەکی دەستکرد، هێڵەکانی بەرهەمهێنانی ڤیدیۆی ئۆتۆماتیکی (OpenMontage)، و پرۆتۆکۆلەکانی (MCP) — هەولێر، کوردستانی عێراق.", ig: "شوێنکەوتوو لە Instagram", gh: "کۆگای چالاک لە GitHub", fb: "شوێنکەوتوو لە Facebook", mcp: "کارامەیی زیرەکی دەستکرد (MCP)", projects: "🚀 دیارترین پرۆژە و سیستەمەکان", view_code: "بینینی کۆد ↗" },
-      en: { dir: "ltr", name: "Amanj Kozer", bio: "Autonomous AI Systems Architect, Automated Video Pipelines (OpenMontage), and Model Context Protocol (MCP) — Erbil, Kurdistan Region.", ig: "Instagram Followers", gh: "Active GitHub Repos", fb: "Facebook Followers", mcp: "AI Agent Skills (MCP)", projects: "🚀 Featured Projects & Systems", view_code: "Code View ↗" }
+      ar: {
+        dir: "rtl", nav_services: "الحلول والخدمات", nav_systems: "الأنظمة والمنتجات", nav_packages: "باقات العمل", nav_contact: "تواصل معنا",
+        hero_title: "نحول أعمالك إلى <span>منظومة ذكاء اصطناعي</span> تعمل ذاتياً",
+        hero_sub: "آمانج كوزر — مهندس أنظمة الذكاء الاصطناعي المستقلة، خطوط إنتاج المحتوى والفيديو الآلي (OpenMontage)، وبروتوكولات ربط العقول الرقمية (MCP) للشركات والمشاريع الطموحة.",
+        cta_start: "اطلب نظامك الخاص الآن ↗", cta_explore: "استكشف الأنظمة الجاهزة",
+        m_mcp: "مهارة ذكاء اصطناعي (MCP)", m_repos: "نظام ومستودع برمجي نشط", m_ig: "متابع ومهتم بالتقنية", m_auto: "أتمتة وتشغيل مستمر",
+        srv_title: "الحلول والخدمات التقنية", srv_sub: "نقدم بنية تحتية ذكية مصممة لتقليل التكاليف التشغيلية ومضاعفة سرعة الإنتاج.",
+        s1_t: "بناء وكلاء الذكاء الاصطناعي (AI Agents)", s1_d: "تطوير موظفين رقميين مستقلين متصلين بقاعدة بيانات شركتك عبر بروتوكول MCP لإدارة المهام والردود.",
+        s2_t: "خطوط إنتاج الفيديو الآلي (OpenMontage)", s2_d: "أنظمة متكاملة لتوليد السيناريو، التعليق الصوتي، المونتاج، والنشر التلقائي على منصات التواصل.",
+        s3_t: "بوابات وتدوير مفاتيح الذكاء الاصطناعي", s3_d: "حلول مؤسسية لإدارة استهلاك التوكنات وتوزيع الأحمال بين النماذج لضمان استقرار الخدمة بأقل تكلفة.",
+        sys_title: "الأنظمة والمنتجات البرمجية", sys_sub: "مشاريع حقيقية ومكتبات مفتوحة المصدر تم تطويرها ضمن منظومة JARKOS 888.",
+        pkg_title: "باقات التطوير والشراكة", pkg_sub: "اختر النموذج الأنسب لاحتياجات مشروعك أو شركتك.",
+        p1_n: "جلسة استشارة وهندسة نظام", p1_d: "تحليل سير العمل في شركتك وتصميم خارطة طريق متكاملة لأتمتة العمليات.",
+        p2_n: "بناء نظام أتمتة متكامل (Custom AI)", p2_d: "تصميم وبرمجة وتشغيل نظام وكلاء ذكاء اصطناعي أو خط إنتاج محتوى آلي مخصص.",
+        p3_n: "دعم وتطوير مستمر (Retainer)", p3_d: "إشراف تقني مستمر، تحديث النماذج، وتوسيع قدرات الأتمتة شهرياً.",
+        p_btn: "ابدأ التواصل ↗", view_code: "استعراض النظام ↗",
+        cta_h: "هل أنت مستعد لأتمتة مشروعك القادم؟", cta_p: "تواصل معي مباشرة عبر المنصات الرسمية لمناقشة فكرتك وتحويلها إلى نظام ذكي يعمل بكفاءة عالية."
+      },
+      ku: {
+        dir: "rtl", nav_services: "خزمەتگوزارییەکان", nav_systems: "سیستەم و بەرهەمەکان", nav_packages: "پاکێجەکان", nav_contact: "پەیوەندی",
+        hero_title: "کارەکانت دەگۆڕین بۆ <span>سیستەمێکی زیرەکی دەستکردی</span> سەربەخۆ",
+        hero_sub: "ئامانج کۆزەر — ئەندازیاری سیستەمە سەربەخۆکانی زیرەکی دەستکرد، هێڵەکانی بەرهەمهێنانی ڤیدیۆی ئۆتۆماتیکی (OpenMontage)، و پرۆتۆکۆلەکانی (MCP).",
+        cta_start: "ئێستا داوای سیستەمەکەت بکە ↗", cta_explore: "بینینی سیستەمە ئامادەکان",
+        m_mcp: "کارامەیی زیرەکی دەستکرد (MCP)", m_repos: "سیستەم و کۆگای چالاک", m_ig: "شوێنکەوتوو لە ئینستاگرام", m_auto: "ئۆتۆماتیکیکردنی بەردەوام",
+        srv_title: "چارەسەر و خزمەتگوزارییە تەکنیکییەکان", srv_sub: "ژێرخانی زیرەک بۆ کەمکردنەوەی تێچوو و زیادکردنی خێرایی بەرهەمهێنان.",
+        s1_t: "دروستکردنی بریکارەکانی زیرەکی دەستکرد (AI Agents)", s1_d: "پەرەپێدانی کارمەندی دیجیتاڵی سەربەخۆ کە بەستراونەتەوە بە داتابەیسی کۆمپانیاکەتەوە.",
+        s2_t: "هێڵی بەرهەمهێنانی ڤیدیۆی ئۆتۆماتیکی (OpenMontage)", s2_d: "سیستەمی تەواو بۆ نووسینی سیناریۆ، دەنگ، مۆنتاژ و بڵاوکردنەوەی ئۆتۆماتیکی.",
+        s3_t: "بەڕێوەبردنی کلیلەکانی زیرەکی دەستکرد", s3_d: "چارەسەری پێشکەوتوو بۆ دابەشکردنی لۆد و کەمکردنەوەی تێچووی مۆدێلەکانی AI.",
+        sys_title: "سیستەم و بەرهەمە پرۆگرامسازییەکان", sys_sub: "پرۆژە ڕاستەقینە و کتێبخانە سەرچاوە کراوەکانی ناو سیستەمی JARKOS 888.",
+        pkg_title: "پاکێجەکانی پەرەپێدان و هاوبەشی", pkg_sub: "باشترین مۆدێل هەڵبژێرە بۆ پێداویستییەکانی کۆمپانیاکەت.",
+        p1_n: "ڕاوێژکاری و ئەندازیاری سیستەم", p1_d: "شیکردنەوەی کارەکانت و دانانی نەخشەڕێگای تەواو بۆ ئۆتۆماتیکیکردن.",
+        p2_n: "دروستکردنی سیستەمی تەواو (Custom AI)", p2_d: "دیزاین و پرۆگرامسازی سیستەمێکی تایبەت بە براندەکەت.",
+        p3_n: "پشتگیری و پەرەپێدانی بەردەوام", p3_d: "سەرپەرشتی تەکنیکی بەردەوام و نوێکردنەوەی مۆدێلەکان مانگانە.",
+        p_btn: "دەستپێبکە ↗", view_code: "بینینی سیستەم ↗",
+        cta_h: "ئامادەیت بۆ ئۆتۆماتیکیکردنی پرۆژەی داهاتووت؟", cta_p: "ڕاستەوخۆ پەیوەندیم پێوە بکە بۆ گفتوگۆکردن لەسەر بیرۆکەکەت."
+      },
+      en: {
+        dir: "ltr", nav_services: "Solutions", nav_systems: "Systems & Products", nav_packages: "Packages", nav_contact: "Contact",
+        hero_title: "Transform Your Business Into an <span>Autonomous AI</span> Ecosystem",
+        hero_sub: "Amanj Kozer — Architect of Autonomous AI Agents, Automated Video Pipelines (OpenMontage), and Model Context Protocol (MCP) infrastructure for ambitious enterprises.",
+        cta_start: "Launch Your AI System ↗", cta_explore: "Explore Live Systems",
+        m_mcp: "AI Agent Skills (MCP)", m_repos: "Active Systems & Repos", m_ig: "Tech Followers", m_auto: "Continuous Automation",
+        srv_title: "Enterprise AI Solutions", srv_sub: "Intelligent infrastructure engineered to cut operational costs and multiply output speed.",
+        s1_t: "Autonomous AI Agents", s1_d: "Custom digital workers integrated with your company databases via MCP to execute workflows and decisions.",
+        s2_t: "Automated Video Pipelines (OpenMontage)", s2_d: "End-to-end systems for script generation, voiceover, editing, and multi-platform publishing.",
+        s3_t: "AI Gateways & Key Rotation", s3_d: "Enterprise load-balancing and token optimization across LLM providers with zero downtime.",
+        sys_title: "Software Systems & Products", sys_sub: "Production systems and open-source libraries built under JARKOS 888.",
+        pkg_title: "Engagement & Partnership Tiers", pkg_sub: "Select the ideal collaboration model for your organization.",
+        p1_n: "Architecture Consultation", p1_d: "Workflow audit and complete AI automation roadmap tailored to your operations.",
+        p2_n: "Custom Enterprise System", p2_d: "Full-cycle design, development, and deployment of bespoke AI agents or video pipelines.",
+        p3_n: "Dedicated AI Retainer", p3_d: "Ongoing engineering, model upgrades, and monthly automation scaling.",
+        p_btn: "Get Started ↗", view_code: "Inspect System ↗",
+        cta_h: "Ready to Automate Your Next Venture?", cta_p: "Reach out directly via official channels to turn your vision into an autonomous system."
+      }
     };
-    function setActiveBtn(btn) { document.querySelectorAll(".theme-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active"); }
     function setLang(lang, btn) {
       document.documentElement.lang = lang;
       document.documentElement.dir = i18n[lang].dir;
@@ -405,244 +357,9 @@
       btn.classList.add('active');
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
-        if (i18n[lang][key]) el.textContent = i18n[lang][key];
+        if (i18n[lang][key]) el.innerHTML = i18n[lang][key];
       });
     }
-
-    let currentTheme = localStorage.getItem('jarkos_theme') || 'waves';
-    const canvas = document.getElementById('bg-canvas');
-    const ctx = canvas.getContext('2d');
-    let w, h, t = 0;
-
-    function resize() {
-      w = canvas.width = window.innerWidth;
-      h = canvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resize);
-    resize();
-
-    function setTheme(theme, btn) {
-      currentTheme = theme;
-      localStorage.setItem('jarkos_theme', theme);
-      document.body.setAttribute('data-theme', theme);
-      document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-    }
-
-    document.querySelectorAll('.theme-btn').forEach(b => {
-      if (b.getAttribute('onclick').includes(currentTheme)) setTheme(currentTheme, b);
-    });
-    // تتبع حركة الماوس للتفاعل المباشر مع جميع المحركات
-    let pointer = { x: window.innerWidth / 2, y: window.innerHeight / 2, active: false };
-    window.addEventListener('mousemove', e => {
-      pointer.x = e.clientX;
-      pointer.y = e.clientY;
-      pointer.active = true;
-    });
-
-    // بيانات المحركات السبعة
-    const neuralNodes = Array.from({ length: 75 }, () => ({
-      x: Math.random() * window.innerWidth,
-      y: Math.random() * window.innerHeight,
-      vx: (Math.random() - 0.5) * 0.85,
-      vy: (Math.random() - 0.5) * 0.85,
-      r: Math.random() * 2 + 1.2
-    }));
-
-    const nebulaStars = Array.from({ length: 140 }, () => ({
-      x: (Math.random() - 0.5) * 1800,
-      y: (Math.random() - 0.5) * 1800,
-      z: Math.random() * 1500 + 100,
-      color: Math.random() > 0.4 ? '#e879f9' : '#38bdf8'
-    }));
-
-    let holoCols = Math.floor(window.innerWidth / 20);
-    let holoDrops = Array.from({ length: holoCols }, () => Math.random() * -40);
-
-    // 1. Waves Engine (الموجات الذهبية التفاعلية)
-    function drawWaves() {
-      ctx.clearRect(0, 0, w, h);
-      for (let i = 0; i < 16; i++) {
-        ctx.beginPath();
-        ctx.strokeStyle = `rgba(232, 184, 92, ${0.05 + (i / 16) * 0.16})`;
-        ctx.lineWidth = 1.15;
-        for (let x = 0; x <= w; x += 20) {
-          const dist = Math.abs(x - pointer.x);
-          const pull = pointer.active ? Math.max(0, 1 - dist / 300) * 40 : 0;
-          const y = h * 0.76 + (i - 8) * 13
-            + Math.sin(x * 0.0035 + t + i * 0.25) * (32 + i * 2)
-            + Math.cos(x * 0.006 - t * 0.7) * 16
-            - pull * Math.sin(t * 2);
-          if (x === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
-      }
-    }
-
-    // 2. Cyber HUD Engine (رادار ومسح رقمي)
-    function drawHud() {
-      ctx.clearRect(0, 0, w, h);
-      const cx = w * 0.5, cy = h * 0.42;
-      ctx.strokeStyle = 'rgba(245, 158, 11, 0.07)';
-      ctx.lineWidth = 1;
-      for (let x = 0; x < w; x += 70) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
-      for (let y = 0; y < h; y += 70) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
-
-      [140, 240, 340].forEach((r, idx) => {
-        ctx.beginPath();
-        ctx.arc(cx, cy, r, t * (idx % 2 === 0 ? 0.4 : -0.3), t * (idx % 2 === 0 ? 0.4 : -0.3) + Math.PI * 1.35);
-        ctx.strokeStyle = `rgba(251, 191, 36, ${0.22 - idx * 0.05})`;
-        ctx.lineWidth = 1.6;
-        ctx.stroke();
-      });
-    }
-
-    // 3. Liquid Glass Engine (فقاعات ضوئية سائلة)
-    function drawGlass() {
-      ctx.clearRect(0, 0, w, h);
-      const orbs = [
-        { x: w * 0.28 + Math.sin(t * 0.6) * 140, y: h * 0.3 + Math.cos(t * 0.5) * 90, r: 260, c: 'rgba(56, 189, 248, 0.18)' },
-        { x: w * 0.72 + Math.cos(t * 0.5) * 150, y: h * 0.35 + Math.sin(t * 0.7) * 100, r: 290, c: 'rgba(168, 85, 247, 0.18)' },
-        { x: pointer.x, y: pointer.y, r: 200, c: 'rgba(232, 184, 92, 0.12)' }
-      ];
-      orbs.forEach(o => {
-        const g = ctx.createRadialGradient(o.x, o.y, 10, o.x, o.y, o.r);
-        g.addColorStop(0, o.c);
-        g.addColorStop(1, 'transparent');
-        ctx.fillStyle = g;
-        ctx.beginPath(); ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2); ctx.fill();
-      });
-    }
-
-    // 4. 3D Core Engine (نواة هندسية ثلاثية الأبعاد)
-    function drawCore3D() {
-      ctx.clearRect(0, 0, w, h);
-      const cx = w * 0.5, cy = h * 0.45;
-      const radius = Math.min(w, h) * 0.32;
-      const rotY = t * 0.4 + ((pointer.x / w) - 0.5) * 1.4;
-      const rotX = Math.sin(t * 0.25) * 0.35 + ((pointer.y / h) - 0.5) * 1.1;
-
-      const pts = [];
-      const rings = 9, segs = 14;
-      for (let i = 0; i <= rings; i++) {
-        const theta = (i * Math.PI) / rings;
-        for (let j = 0; j < segs; j++) {
-          const phi = (j * 2 * Math.PI) / segs;
-          let x = Math.sin(theta) * Math.cos(phi);
-          let y = Math.cos(theta);
-          let z = Math.sin(theta) * Math.sin(phi);
-
-          let x1 = x * Math.cos(rotY) - z * Math.sin(rotY);
-          let z1 = z * Math.cos(rotY) + x * Math.sin(rotY);
-          let y2 = y * Math.cos(rotX) - z1 * Math.sin(rotX);
-          let z2 = z1 * Math.cos(rotX) + y * Math.sin(rotX);
-
-          const scale = 2.3 / (2.3 - z2);
-          pts.push({ x: cx + x1 * radius * scale, y: cy + y2 * radius * scale, z: z2 });
-        }
-      }
-
-      ctx.lineWidth = 0.85;
-      for (let i = 0; i < rings; i++) {
-        for (let j = 0; j < segs; j++) {
-          const a = pts[i * segs + j];
-          const b = pts[i * segs + ((j + 1) % segs)];
-          const c = pts[(i + 1) * segs + j];
-          const alpha = Math.max(0.04, (a.z + 1) * 0.16);
-          ctx.strokeStyle = `rgba(234, 179, 8, ${alpha})`;
-          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(c.x, c.y); ctx.stroke();
-        }
-      }
-    }
-
-    // 5. Neural AI Engine (الشبكة العصبية للذكاء الاصطناعي)
-    function drawNeural() {
-      ctx.clearRect(0, 0, w, h);
-      for (let i = 0; i < neuralNodes.length; i++) {
-        const n = neuralNodes[i];
-        n.x += n.vx; n.y += n.vy;
-        if (n.x < 0 || n.x > w) n.vx *= -1;
-        if (n.y < 0 || n.y > h) n.vy *= -1;
-
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(56, 189, 248, 0.8)';
-        ctx.fill();
-
-        for (let j = i + 1; j < neuralNodes.length; j++) {
-          const n2 = neuralNodes[j];
-          const d = Math.hypot(n.x - n2.x, n.y - n2.y);
-          if (d < 135) {
-            ctx.beginPath();
-            ctx.moveTo(n.x, n.y); ctx.lineTo(n2.x, n2.y);
-            ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - d / 135) * 0.28})`;
-            ctx.stroke();
-          }
-        }
-        const md = Math.hypot(n.x - pointer.x, n.y - pointer.y);
-        if (md < 190) {
-          ctx.beginPath();
-          ctx.moveTo(n.x, n.y); ctx.lineTo(pointer.x, pointer.y);
-          ctx.strokeStyle = `rgba(125, 211, 252, ${(1 - md / 190) * 0.6})`;
-          ctx.stroke();
-        }
-      }
-    }
-
-    // 6. Cosmic Nebula Engine (السديم والنجوم ثلاثية الأبعاد)
-    function drawNebula() {
-      ctx.clearRect(0, 0, w, h);
-      const cx = w * 0.5, cy = h * 0.5;
-      nebulaStars.forEach(s => {
-        s.z -= 3.2;
-        if (s.z <= 1) { s.z = 1500; s.x = (Math.random() - 0.5) * 1800; s.y = (Math.random() - 0.5) * 1800; }
-        const k = 420 / s.z;
-        const px = cx + s.x * k + (pointer.x - cx) * 0.04;
-        const py = cy + s.y * k + (pointer.y - cy) * 0.04;
-        if (px >= 0 && px <= w && py >= 0 && py <= h) {
-          const size = (1 - s.z / 1500) * 2.8;
-          ctx.fillStyle = s.color;
-          ctx.globalAlpha = 1 - s.z / 1500;
-          ctx.beginPath(); ctx.arc(px, py, size, 0, Math.PI * 2); ctx.fill();
-          ctx.globalAlpha = 1;
-        }
-      });
-    }
-
-    // 7. Hologram Matrix Engine (شلال البيانات الهولوجرامي)
-    function drawHolo() {
-      ctx.fillStyle = 'rgba(5, 16, 13, 0.16)';
-      ctx.fillRect(0, 0, w, h);
-      ctx.font = '13px JetBrains Mono, monospace';
-      const chars = '01JARKOS888MCP<>[]⚡';
-      if (holoDrops.length !== Math.floor(w / 20)) {
-        holoCols = Math.floor(w / 20);
-        holoDrops = Array.from({ length: holoCols }, () => Math.random() * -30);
-      }
-      for (let i = 0; i < holoDrops.length; i++) {
-        const ch = chars[Math.floor(Math.random() * chars.length)];
-        ctx.fillStyle = Math.random() > 0.92 ? '#a7f3d0' : 'rgba(16, 185, 129, 0.72)';
-        ctx.fillText(ch, i * 20, holoDrops[i] * 20);
-        if (holoDrops[i] * 20 > h && Math.random() > 0.975) holoDrops[i] = 0;
-        holoDrops[i] += 0.65;
-      }
-    }
-
-    function animate() {
-      t += 0.015;
-      if (currentTheme === 'waves') drawWaves();
-      else if (currentTheme === 'hud') drawHud();
-      else if (currentTheme === 'glass') drawGlass();
-      else if (currentTheme === 'core3d') drawCore3D();
-      else if (currentTheme === 'neural') drawNeural();
-      else if (currentTheme === 'nebula') drawNebula();
-      else if (currentTheme === 'holo') drawHolo();
-      requestAnimationFrame(animate);
-    }
-    animate();
-
   </script>
 </body>
 </html>
